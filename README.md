@@ -4,18 +4,15 @@
 
 A portable wireless security testing tool built for the ESP32-Wroom-32. It turns a single $5 board into a pocket-sized WiFi and BLE auditing device with a mobile-friendly web dashboard. No extra hardware needed. No apps to install. Just flash, connect, and open a browser.
 
-<div align="center">
-
 ```
-  ESP32-Wroom-32
- ┌───────────────────┐         WiFi AP "ESP-SEC-TOOL"
- │   WiFi 2.4GHz     │────────▶  192.168.4.1
- │   BLE 4.2         │         Mobile Dashboard
- │   HTTP + WS Server│◀──────── Phone / Laptop
- └───────────────────┘
+ ESP32-Wroom-32                 Phone / Laptop
++-------------------+          +------------------+
+| WiFi 2.4GHz       |  WiFi AP |                  |
+| BLE 4.2           |--------->|  Mobile Dashboard|
+| HTTP + WS Server  |<---------|  (any browser)   |
++-------------------+  192.168 |                  |
+                          .4.1 +------------------+
 ```
-
-</div>
 
 ---
 
