@@ -1,0 +1,30 @@
+# Build output
+build/
+sdkconfig
+sdkconfig.old
+
+# ESP-IDF generated files
+managed_components/
+dependencies.lock
+idf_build_tests/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Factory/Droid artifacts
+.factory/
+*.factory

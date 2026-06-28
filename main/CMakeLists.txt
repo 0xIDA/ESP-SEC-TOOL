@@ -1,0 +1,18 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "attack_common.c"
+        "wifi_ap.c"
+        "web_server.c"
+        "cmd_handler.c"
+        "wifi_scanner.c"
+        "wifi_attacks.c"
+        "ble_scanner.c"
+        "ble_attacks.c"
+    INCLUDE_DIRS
+        "."
+    EMBED_FILES
+        "web/index.html"
+        "web/style.css"
+        "web/app.js"
+)

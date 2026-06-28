@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ESP-SEC</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="app">
+
+<!-- Disclaimer Modal -->
+<div id="disclaimer" class="modal-overlay">
+  <div class="modal">
+    <h2>LEGAL NOTICE</h2>
+    <p>This tool is for <b>authorized security testing and education only</b>.</p>
+    <p>Only use it on networks and devices you <b>own</b> or have <b>explicit permission</b> to test.</p>
+    <p>Jamming or interfering with wireless communications you do not own is <b>illegal</b> in most jurisdictions.</p>
+    <p>By clicking continue, you accept full responsibility for your actions.</p>
+    <button id="disclaimerBtn" class="btn btn-danger">I Understand</button>
+  </div>
+</div>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-logo">ESP-SEC</div>
+  <div class="header-status">
+    <span id="wsStatus" class="status-dot status-offline">OFFLINE</span>
+    <button id="restartBtn" class="btn btn-secondary btn-sm" style="margin-left:8px;">Reboot</button>
+  </div>
+</div>
+
+<!-- WiFi Tab -->
+<div id="tab-wifi" class="tab-content active">
+  <div class="section">
+    <div class="section-header">
+      <h3>WiFi Scanner</h3>
+      <button id="wifiScanBtn" class="btn btn-primary">Scan</button>
+    </div>
+    <div id="wifiScanTable" class="scan-table">
+      <div class="empty-state">Press Scan to discover nearby networks</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <h3>Deauth Jammer</h3>
+      <span id="deauthStatus" class="badge badge-off">IDLE</span>
+    </div>
+    <div class="card">
+      <label>Target BSSID</label>
+      <input id="deauthBssid" type="text" placeholder="AA:BB:CC:DD:EE:FF" class="input">
+      <label>Channel</label>
+      <input id="deauthChannel" type="number" min="1" max="14" value="1" class="input">
+      <div class="btn-row">
+        <button id="deauthStart" class="btn btn-danger">Start Deauth</button>
+        <button id="deauthStop" class="btn btn-secondary">Stop</button>
+      </div>
+      <div id="deauthInfo" class="info-text"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <h3>Beacon Spam</h3>
+      <span id="beaconStatus" class="badge badge-off">IDLE</span>
+    </div>
+    <div class="card">
+      <label>Fake SSIDs (one per line)</label>
+      <textarea id="beaconSsids" class="textarea" placeholder="Free_WiFi&#10;Not_A_Virus&#10;Connect_Me&#10;You_Have_Been_Hacked"></textarea>
+      <label style="margin-top:12px;">Pre-made Lists</label>
+      <div class="preset-row">
+        <button class="btn btn-secondary btn-sm" onclick="loadPreset('troll')">Troll</button>
+        <button class="btn btn-secondary btn-sm" onclick="loadPreset('scary')">Scary</button>
+        <button class="btn btn-secondary btn-sm" onclick="loadPreset('fake_free')">Fake Free WiFi</button>
+        <button class="btn btn-secondary btn-sm" onclick="loadPreset('rickroll')">Rickroll</button>
+        <button class="btn btn-secondary btn-sm" onclick="loadPreset('fbi')">FBI</button>
+      </div>
+      <div class="btn-row">
+        <button id="beaconStart" class="btn btn-warning">Start Spam</button>
+        <button id="beaconStop" class="btn btn-secondary">Stop</button>
+      </div>
+      <div id="beaconInfo" class="info-text"></div>
+    </div>
+  </div>
+</div>
+
+<!-- BLE Tab -->
+<div id="tab-ble" class="tab-content">
+  <div class="section">
+    <div class="section-header">
+      <h3>BLE Scanner</h3>
+      <button id="bleScanBtn" class="btn btn-primary">Scan</button>
+    </div>
+    <div id="bleScanTable" class="scan-table">
+      <div class="empty-state">Press Scan to discover BLE devices</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <h3>BLE Adv Spam</h3>
+      <span id="bleSpamStatus" class="badge badge-off">IDLE</span>
+    </div>
+    <div class="card">
+      <p class="desc">Flood BLE advertising channels with fake device names (AirPods, Beats, etc.)</p>
+      <div class="btn-row">
+        <button id="bleSpamStart" class="btn btn-danger">Start Spam</button>
+        <button id="bleSpamStop" class="btn btn-secondary">Stop</button>
+      </div>
+      <div id="bleSpamInfo" class="info-text"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <h3>BLE Spoof</h3>
+      <span id="bleSpoofStatus" class="badge badge-off">IDLE</span>
+    </div>
+    <div class="card">
+      <label>Target Device Address</label>
+      <input id="spoofAddr" type="text" placeholder="AA:BB:CC:DD:EE:FF" class="input">
+      <div class="btn-row">
+        <button id="spoofStart" class="btn btn-warning">Start Spoof</button>
+        <button id="spoofStop" class="btn btn-secondary">Stop</button>
+      </div>
+      <div id="spoofInfo" class="info-text"></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <h3>BLE Jammer (Connection Flood)</h3>
+      <span id="bleJamStatus" class="badge badge-off">IDLE</span>
+    </div>
+    <div class="card">
+      <p class="desc">Rapidly connects and disconnects to a BLE device, preventing it from serving legitimate connections (BLE equivalent of WiFi deauth).</p>
+      <label>Target Device Address</label>
+      <input id="jamAddr" type="text" placeholder="AA:BB:CC:DD:EE:FF" class="input">
+      <div class="btn-row">
+        <button id="jamStart" class="btn btn-danger">Start Jam</button>
+        <button id="jamStop" class="btn btn-secondary">Stop</button>
+      </div>
+      <div id="jamInfo" class="info-text"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Log Tab -->
+<div id="tab-log" class="tab-content">
+  <div class="section">
+    <div class="section-header">
+      <h3>Activity Log</h3>
+      <button id="clearLog" class="btn btn-secondary btn-sm">Clear</button>
+    </div>
+    <div id="logArea" class="log-area"></div>
+  </div>
+</div>
+
+<!-- Bottom Tab Bar -->
+<div class="tab-bar">
+  <div class="tab-item active" data-tab="wifi">
+    <span class="tab-icon">W</span>
+    <span class="tab-label">WiFi</span>
+  </div>
+  <div class="tab-item" data-tab="ble">
+    <span class="tab-icon">B</span>
+    <span class="tab-label">BLE</span>
+  </div>
+  <div class="tab-item" data-tab="log">
+    <span class="tab-icon">L</span>
+    <span class="tab-label">Log</span>
+  </div>
+</div>
+
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
